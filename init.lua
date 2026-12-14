@@ -1,12 +1,14 @@
 vim.pack.add {
     { src = 'https://github.com/nvim-telescope/telescope.nvim' },
+    { src = 'https://github.com/nvim-lua/plenary.nvim' },
     { src = 'https://github.com/neovim/nvim-lspconfig' },
     { src = 'https://github.com/stevearc/oil.nvim' },
     { src = 'https://github.com/tpope/vim-fugitive'},
+    { src = 'https://github.com/leobeosab/tearout.nvim'},
 }
 
 vim.lsp.enable(
-    { 'gopls', 'html', 'intelephense', 'bashls', 'nixd', 'lua_ls', 'prismals', 'rust_analyzer', 'svelte', 'ts_ls', 'zls', 'hls' },
+    { 'gopls', 'html', 'intelephense', 'bashls', 'nixd', 'lua_ls', 'prismals', 'rust_analyzer', 'svelte', 'ts_ls', 'zls', 'hls', 'clangd' },
     true)
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
@@ -15,11 +17,9 @@ vim.lsp.inlay_hint.enable(true)
 vim.lsp.codelens.enable(true)
 vim.lsp.linked_editing_range.enable(true)
 
-
 vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(ev)
         local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
-        vim.keymap.set('i', '<C-n>', vim.lsp.omnifunc)
         vim.cmd("set completeopt+=noselect")
         if client:supports_method('textDocument/completion') then
             vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
@@ -78,13 +78,14 @@ vim.opt.expandtab = true
 vim.opt.wrap = false
 vim.opt.splitbelow = true
 vim.opt.autoindent = true
+vim.opt.ignorecase = true
 
 vim.keymap.set('n', '<leader>i', function() vim.diagnostic.open_float({ border = 'rounded' }) end)
 
-vim.o.termguicolors = false
+vim.o.termguicolors = true
 vim.opt.list = false
 
-vim.cmd.colorscheme('torte')
+vim.cmd.colorscheme('zaibatsu')
 
 -- compile mode
 
